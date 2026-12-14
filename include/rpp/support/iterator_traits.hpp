@@ -15,7 +15,6 @@ namespace traits {
 template <typename Iterator, typename = void>
 struct IteratorTraits : std::iterator_traits<Iterator> {};
 
-
 template <typename It>
 using iter_value_t = typename IteratorTraits<It>::value_type;
 
@@ -29,20 +28,37 @@ template <typename It>
 using iter_difference_t = typename IteratorTraits<It>::difference_type;
 
 
+template <typename It, typename = void>
+inline constexpr bool is_random_access_v = false;
+
 template <typename It>
-inline constexpr bool is_random_access_v =
+inline constexpr bool is_random_access_v<
+    It,
+    std::void_t<typename IteratorTraits<It>::iterator_category>> =
     std::is_base_of_v<std::random_access_iterator_tag,
                       typename IteratorTraits<It>::iterator_category>;
 
+
+template <typename It, typename = void>
+inline constexpr bool is_bidirectional_v = false;
+
 template <typename It>
-inline constexpr bool is_bidirectional_v =
+inline constexpr bool is_bidirectional_v<
+    It,
+    std::void_t<typename IteratorTraits<It>::iterator_category>> =
     std::is_base_of_v<std::random_access_iterator_tag,
                       typename IteratorTraits<It>::iterator_category>;
 
+
+template <typename It, typename = void>
+inline constexpr bool is_forward_v = false;
+
 template <typename It>
-inline constexpr bool is_forward_v =
-    std::is_base_of_v<std::forward_iterator_tag,
-                      typename IteratorTraits<It>::iterator_category>;
+inline constexpr bool
+    is_forward_v<It,
+                 std::void_t<typename IteratorTraits<It>::iterator_category>> =
+        std::is_base_of_v<std::forward_iterator_tag,
+                          typename IteratorTraits<It>::iterator_category>;
 
 
 namespace detail {
