@@ -104,12 +104,7 @@ RPP_HOST_DEVICE constexpr bool in_range(I arg, I lower, I upper) noexcept {
 }
 
 /// Safely advance a pointer by index and stride of possibly lower precision
-template <typename It,
-          typename Index,
-          typename Stride,
-          typename = std::enable_if_t<std::is_base_of_v<
-              std::random_access_iterator_tag,
-              typename std::iterator_traits<It>::iterator_category>>>
+template <typename It, typename Index, typename Stride>
 RPP_HOST_DEVICE constexpr It
 stride_offset_iter(It it, Index index, Stride stride) noexcept {
     using Difference = typename std::iterator_traits<It>::difference_type;
