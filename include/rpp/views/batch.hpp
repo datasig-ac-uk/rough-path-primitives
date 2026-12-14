@@ -53,7 +53,7 @@ struct StrideLayout {
     template <typename It,
               typename = std::enable_if_t<traits::is_random_access_v<It>>>
     RPP_HOST_DEVICE auto map(It data, Index index) const noexcept {
-        return stride_offset_ptr(data, index, stride_);
+        return stride_offset_iter(data, index, stride_);
     }
 
     template <typename... Its,
@@ -62,7 +62,7 @@ struct StrideLayout {
     RPP_HOST_DEVICE auto map(std::tuple<Its...> data,
                              Index index) const noexcept {
         return map_tuple(data, [&index, this](auto const& it) {
-            return stride_offset_ptr(it, index , stride_);
+            return stride_offset_iter(it, index , stride_);
         });
     }
 };

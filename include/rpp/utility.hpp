@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <iterator>
 #include <tuple>
 #include <type_traits>
 #include <utility>
@@ -103,12 +104,17 @@ RPP_HOST_DEVICE constexpr bool in_range(I arg, I lower, I upper) noexcept {
 }
 
 /// Safely advance a pointer by index and stride of possibly lower precision
-template <typename Ptr, typename Index, typename Stride>
-RPP_HOST_DEVICE constexpr Ptr
-stride_offset_ptr(Ptr ptr, Index index, Stride stride) noexcept {
-    return ptr +
-        static_cast<std::ptrdiff_t>(index) *
-        static_cast<std::ptrdiff_t>(stride);
+template <typename It,
+          typename Index,
+          typename Stride,
+          typename = std::enable_if_t<std::is_base_of_v<
+              std::random_access_iterator_tag,
+              typename std::iterator_traits<It>::iterator_category>>>
+RPP_HOST_DEVICE constexpr It
+stride_offset_iter(It it, Index index, Stride stride) noexcept {
+    using Difference = typename std::iterator_traits<It>::difference_type;
+    return it +
+        static_cast<Difference>(index) * static_cast<Difference>(stride);
 }
 
 namespace traits {
