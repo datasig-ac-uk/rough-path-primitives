@@ -102,6 +102,14 @@ RPP_HOST_DEVICE constexpr bool in_range(I arg, I lower, I upper) noexcept {
     return (arg >= lower) && (arg < upper);
 }
 
+/// Safely advance a pointer by index and stride of possibly lower precision
+template <typename Ptr, typename Index, typename Stride>
+RPP_HOST_DEVICE constexpr Ptr
+stride_offset_ptr(Ptr ptr, Index index, Stride stride) noexcept {
+    return ptr +
+        static_cast<std::ptrdiff_t>(index) *
+        static_cast<std::ptrdiff_t>(stride);
+}
 
 namespace traits {
 namespace detail {
