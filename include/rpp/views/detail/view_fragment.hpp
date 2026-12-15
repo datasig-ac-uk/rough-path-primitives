@@ -9,8 +9,12 @@ namespace rpp::detail {
 
 template <typename It_>
 class VectorFragment {
+public:
+    using Architecture = traits::arch_of_t<It_>;
+    using Index = typename Architecture::Index;
+private:
+
     using Traits = traits::IteratorTraits<It_>;
-    using Index = typename Traits::difference_type;
 
     It_ data_;
     Index size_;
@@ -18,7 +22,6 @@ class VectorFragment {
 public:
     using value_type = typename Traits::value_type;
     using reference = typename Traits::reference;
-    using Architecture = traits::arch_of_t<It_>;
 
     RPP_HOST_DEVICE
     constexpr VectorFragment(It_ data, Index size) : data_(data), size_(size) {}
