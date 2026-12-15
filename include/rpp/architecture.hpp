@@ -17,8 +17,6 @@ struct ArchTag {
     using Architecture = Arch;
     using Index = typename Architecture::Index;
     using Degree = typename Architecture::Degree;
-    using difference_type = Index;
-    using size_type = typename Architecture::Size;
 };
 
 
