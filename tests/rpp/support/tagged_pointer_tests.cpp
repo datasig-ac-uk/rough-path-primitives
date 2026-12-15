@@ -1,3 +1,5 @@
+#include <iterator>
+
 #include <gtest/gtest.h>
 #include <rpp/architecture.hpp>
 #include <rpp/support/tagged_pointer.hpp>
@@ -77,8 +79,7 @@ TEST(TaggedPointerTest, TagInheritanceAndTraits) {
     using Ptr = MyArchitecture::Ptr<int>;
 
     static_assert(std::is_same_v<std::iterator_traits<Ptr>::difference_type,
-                                 typename MyArchitecture::Index>,
-                  "difference type should be set by architecture");
+                                 std::iterator_traits<int*>::difference_type>);
 
     static_assert(std::is_base_of_v<tags::ArchTag<MyArchitecture>, Ptr>,
                   "Ptr should inherit ArchTag");

@@ -33,6 +33,7 @@ public:
     using reference = T&;
     using const_pointer = std::add_const_t<T>*;
     using const_reference = std::add_const_t<T>&;
+    using difference_type = typename std::iterator_traits<T*>::difference_type;
     using iterator_category = std::random_access_iterator_tag;
 
 

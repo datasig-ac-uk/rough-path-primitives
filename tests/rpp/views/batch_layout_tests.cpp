@@ -3,12 +3,39 @@
 #include <iterator>
 #include <limits>
 #include <tuple>
+#include <type_traits>
 
 #include <gtest/gtest.h>
 
+#include <rpp/architecture.hpp>
+#include <rpp/basis/basis_pack.hpp>
 #include <rpp/views/batch.hpp>
+#include <rpp/views/dense_tensor_view.hpp>
 
 namespace {
+
+TEST(BatchLayoutTests, TaggedTensorIndicesFollowArchitecture) {
+    using Architecture = rpp::arch::Architecture32;
+    using Index = Architecture::Index;
+    using Basis = rpp::basis::TensorBasis<Architecture>;
+    using View = rpp::DenseTensorView<Architecture::Ptr<int>, Basis>;
+    using Batch = rpp::Batch<View>;
+
+    static_assert(std::is_same_v<View::Index, Index>);
+    static_assert(std::is_same_v<Batch::Index, Index>);
+
+    const Index degree_begin[] = {0, 1, 3};
+    const Basis basis{2, 1, degree_begin};
+    const auto bases = rpp::basis::make_basis_pack(basis);
+    int data[] = {1, 2, 3, 4, 5, 6};
+    const Batch batch{data, {basis.size()}, {Basis::Tag{}, 0, 1}};
+
+    const auto fragment = batch.view(bases, Index{1}).degree_view(1);
+    static_assert(std::is_same_v<decltype(fragment.size()), Index>);
+    EXPECT_EQ(fragment.size(), 2);
+    EXPECT_EQ(fragment[0], 5);
+    EXPECT_EQ(fragment[1], 6);
+}
 
 // Models iterator addition without forming a pointer into a large allocation.
 struct PositionIterator {
